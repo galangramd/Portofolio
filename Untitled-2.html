@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Galang Ramadhan · portofolio dengan Gallery</title>
+  <!-- Font & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ===== CSS RESET & VARIABLES ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary-gradient: linear-gradient(145deg, #3a4aff, #8240e8);
+      --text-dark: #1a1e2b;
+      --text-soft: #282e3f;
+      --card-bg: rgba(255, 255, 255, 0.75);
+      --border-light: rgba(255,255,255,0.6);
+      --accent-blue: #2f3eb0;
+      --accent-soft-blue: #4152d9;
+      --shadow-sm: 0 20px 35px -8px rgba(0,10,30,0.1);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f7fb;
+      color: var(--text-dark);
+      line-height: 1.5;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ===== LAYOUT UTAMA ===== */
+    .wrapper {
+      max-width: 420px;
+      margin: 0 auto;
+      background: #ffffff;
+      box-shadow: 0 0 40px rgba(0,0,0,0.03);
+      border-radius: 32px 32px 0 0;
+      overflow: hidden;
+      position: relative;
+      padding-bottom: 24px;
+    }
+
+    section {
+      padding: 0 20px 28px 20px;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #121826, #2b2f45);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h2 i {
+      background: var(--primary-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 1.6rem;
+    }
+
+    /* ===== KOMPONEN GLASSMORPHISM ===== */
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-light);
+      border-radius: 28px;
+      box-shadow: var(--shadow-sm), 0 0 0 1px rgba(0,0,0,0.02) inset;
+    }
+
+    /* ===== PROFILE HEADER ===== */
+    .profile-header {
+      padding: 28px 20px 16px 20px;
+      background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+      border-bottom: 1px solid rgba(0,0,0,0.02);
+    }
+
+    .avatar-container {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .avatar-badge {
+      width: 90px;
+      height: 90px;
+      background: var(--primary-gradient);
+      border-radius: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 18px 25px -10px #3a4aff80, 0 0 0 3px white;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      overflow: hidden;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .avatar-badge:hover {
+      transform: scale(1.05);
+    }
+    
+    .avatar-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .avatar-badge span {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: white;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      letter-spacing: -1px;
+      pointer-events: none;
+    }
+
+    .headline h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(145deg, #0a0f1e, #292f47);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.1;
+    }
+
+    .badge {
+      background: rgba(60, 80, 240, 0.12);
+      padding: 6px 16px;
+      border-radius: 60px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-blue);
+      display: inline-block;
+      margin-top: 8px;
+      backdrop-filter: blur(4px);
+      border: 0.5px solid rgba(60,80,240,0.2);
+    }
+
+    /* ===== ABOUT CARD ===== */
+    .about-card {
+      margin-top: -12px;
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(15px);
+      padding: 22px 22px;
+      border-radius: 36px;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 15px 30px -12px rgba(0,0,0,0.05);
+    }
+
+    .about-card p {
+      font-size: 0.98rem;
+      color: var(--text-soft);
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    /* ===== EDUCATION & EXPERIENCE ===== */
+    .edu-item, .exp-item {
+      background: rgba(250, 251, 255, 0.8);
+      backdrop-filter: blur(10px);
+      padding: 18px 18px;
+      border-radius: 24px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(210, 222, 255, 0.5);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .edu-item i, .exp-item i {
+      color: var(--accent-soft-blue);
+      margin-right: 8px;
+      font-size: 1.1rem;
+    }
+
+    /* ===== SKILLS ===== */
+    .chip-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 4px;
+    }
+
+    .chip {
+      background: rgba(70, 90, 240, 0.05);
+      border: 1px solid rgba(70, 90, 240, 0.15);
+      padding: 8px 18px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1f2a6b;
+      backdrop-filter: blur(5px);
+      transition: transform 0.2s;
+    }
+
+    .chip:hover {
+      transform: translateY(-2px);
+      background: rgba(70, 90, 240, 0.1);
+    }
+
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .skill-item {
+      background: white;
+      border-radius: 20px;
+      padding: 14px 6px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.85rem;
+      border: 1px solid #eef2ff;
+      box-shadow: 0 6px 12px -6px #d3dcff;
+      backdrop-filter: blur(5px);
+      transition: 0.15s;
+    }
+
+    .skill-item i {
+      color: #4b5ef0;
+      margin-right: 4px;
+      font-size: 0.95rem;
+    }
+
+    /* ===== PROJECT PHOTOS (GALLERY STYLE) ===== */
+    .project-photo-row {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    
+    .photo-card-left {
+      display: flex;
+      align-items: center;
+      background: linear-gradient(145deg, #ffffff, #f3f7ff);
+      border-radius: 26px;
+      padding: 14px 16px;
+      border: 1px solid rgba(120, 140, 255, 0.3);
+      box-shadow: 0 12px 22px -12px rgba(60,80,240,0.2);
+      backdrop-filter: blur(4px);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    
+    .photo-card-left:hover {
+      transform: scale(1.02) translateY(-2px);
+      background: white;
+      border-color: #c0ceff;
+      box-shadow: 0 20px 25px -12px rgba(60,80,240,0.25);
+    }
+    
+    .photo-preview {
+      width: 75px;
+      height: 75px;
+      background: var(--primary-gradient);
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 18px;
+      box-shadow: 0 10px 18px -6px #15208b60;
+      border: 2px solid white;
+      overflow: hidden;
+    }
+    
+    .photo-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    
+    .photo-preview i {
+      font-size: 2.4rem;
+      color: rgba(255,255,255,0.9);
+      filter: drop-shadow(0 4px 6px #00000030);
+      pointer-events: none;
+    }
+    
+    .photo-caption {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #131b3c;
+      flex: 1;
+      pointer-events: none;
+    }
+    
+    .photo-caption span {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: #5d688b;
+      margin-top: 4px;
+      pointer-events: none;
+    }
+
+    /* ===== PROJECTS ===== */
+    .project-stack {
+      background: #ffffffd4;
+      backdrop-filter: blur(8px);
+      border-radius: 32px;
+      padding: 20px 18px;
+      border: 1px solid #ffffff;
+      box-shadow: 0 8px 22px -12px #141d4b1a;
+    }
+
+    .project-item {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 22px;
+      transition: transform 0.2s;
+      cursor: pointer;
+    }
+
+    .project-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .project-item:hover {
+      transform: translateX(8px);
+    }
+
+    .project-icon {
+      width: 48px;
+      height: 48px;
+      background: #eef2fe;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #3150e0;
+      font-size: 1.2rem;
+      pointer-events: none;
+    }
+
+    .project-detail {
+      pointer-events: none;
+    }
+
+    .project-detail h4 {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .project-detail p {
+      font-size: 0.85rem;
+      color: #38405b;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact-list {
+      background: #ffffffd2;
+      backdrop-filter: blur(12px);
+      border-radius: 44px;
+      padding: 22px 18px;
+      border: 1px solid rgba(255,255,255,0.8);
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 6px;
+      border-bottom: 1px solid #eef3ff;
+      transition: background 0.2s;
+      cursor: pointer;
+    }
+
+    .contact-row:last-child {
+      border-bottom: none;
+    }
+
+    .contact-row:hover {
+      background: rgba(70, 90, 240, 0.03);
+      border-radius: 50px;
+    }
+
+    .contact-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(145deg, #dde3ff, #f2f5ff);
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      color: #2e43cc;
+      pointer-events: none;
+    }
+
+    .contact-info {
+      font-weight: 600;
+      color: #121826;
+      pointer-events: none;
+    }
+
+    .contact-info small {
+      font-weight: 400;
+      color: #6b728c;
+      font-size: 0.7rem;
+      pointer-events: none;
+    }
+
+    /* ===== MODAL GALLERY - TOMBOL CLOSE DIKUNCI ===== */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.98);
+      z-index: 999999;
+      justify-content: center;
+      align-items: center;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .modal-content {
+      position: relative;
+      width: auto;
+      max-width: 90vw;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content img {
+      max-width: 100%;
+      max-height: 75vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 24px;
+      border: 4px solid white;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.7);
+    }
+
+    /* TOMBOL CLOSE - DIKUNCI POSISINYA */
+    .close-modal {
+      position: fixed !important; /* Dipaksa fixed, bukan absolute */
+      top: 30px !important;
+      right: 30px !important;
+      width: 50px;
+      height: 50px;
+      background: rgba(255, 71, 71, 0.9);
+      color: white;
+      font-size: 36px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 1000000 !important;
+      border: 3px solid white;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      transition: all 0.2s ease;
+      line-height: 1;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .close-modal:hover {
+      background: rgba(255, 0, 0, 1);
+      transform: scale(1.1);
+    }
+
+    .close-modal:active {
+      transform: scale(0.95);
+    }
+
+    /* MODAL CAPTION - DIKUNCI DI BAWAH */
+    .modal-caption {
+      position: fixed !important; /* Fixed agar tidak ikut geser */
+      bottom: 30px !important;
+      left: 50% !important;
+      transform: translateX(-50%) !important;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      color: white;
+      padding: 12px 30px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.3);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      z-index: 1000000;
+      white-space: nowrap;
+      max-width: 80%;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    /* Animasi zoom */
+    @keyframes zoomIn {
+      from {
+        transform: scale(0.9);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .modal-content img {
+      animation: zoomIn 0.25s ease-out;
+    }
+
+    /* ===== FOOTER ===== */
+    .divider {
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(145deg, #b0c2ff, #6175ff);
+      border-radius: 20px;
+      margin: 20px auto 14px;
+      opacity: 0.5;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #8f97b3;
+      margin-top: 30px;
+      letter-spacing: 0.2px;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .edu-item, .exp-item, .skill-item, .photo-card-left, .project-item {
+      animation: fadeInUp 0.5s ease forwards;
+    }
+
+    /* Mencegah aksi default saat tap tahan */
+    .no-tap-highlight {
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <!-- Profil + nama dengan foto profil yang bisa diklik -->
+    <div class="profile-header">
+      <div class="avatar-container">
+        <div class="avatar-badge" id="profileAvatar" data-foto="profil.jpeg" data-judul="Galang Ramadhan">
+    <img src="profil.jpg" alt="Galang Ramadhan">
+</div>
+        <div class="headline">
+          <h1>Galang<br>Ramadhan</h1>
+          <span class="badge"><i class="fas fa-graduation-cap" style="margin-right: 4px;"></i> Lulusan SMK · TKJ</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tentang Saya -->
+    <section>
+      <div class="about-card">
+        <p style="display: flex; gap: 10px;"><i class="fas fa-quote-left" style="color: #4560f0; opacity: 0.6;"></i> Fresh graduate Teknik Komputer Jaringan dengan pemahaman kuat tentang perangkat keras, sistem operasi, dan jaringan dasar. Siap menerapkan keahlian di dunia IT dan terus berkembang.</p>
+      </div>
+    </section>
+
+    <!-- Pendidikan -->
+    <section>
+      <h2><i class="fas fa-book-open"></i> Pendidikan</h2>
+      <div class="edu-item glass-card" data-id="edu1">
+        <i class="fas fa-school"></i> <strong>SMK Poncol</strong> · Teknik Komputer & Jaringan<br>
+        <span style="font-size: 0.85rem; color:#43507c;">2023 – 2026 · Lulusan baru</span>
+      </div>
+    </section>
+
+    <!-- Pengalaman / Pelatihan -->
+    <section>
+      <h2><i class="fas fa-briefcase"></i> Pengalaman & Pelatihan</h2>
+      <div class="exp-item glass-card" data-id="exp1" data-sertifikat="pkl.jpg">
+        <i class="fas fa-network-wired"></i> <strong>Praktik Kerja Lapangan (PKL)</strong> <br>
+        <span style="font-size: 0.9rem; display: block; margin-top: 6px;">Kemenko Polkam, Bagian Data dan Informasi, Jl. Merdeka Barat (Feb 2025 - Apr 2025).</span>
+        <span style="display: inline-block; margin-top: 10px; background: #3a4aff20; padding: 5px 12px; border-radius: 20px; font-size: 0.75rem; color: #3a4aff;">
+          <i class="fas fa-image"></i> Klik untuk lihat sertifikat
+        </span>
+      </div>
+      <div class="exp-item glass-card" data-id="exp2" data-sertifikat="ppkd.jpg">
+        <i class="fab fa-linux"></i> <strong>PPKD MTU Teknik Komputer</strong><br>
+        <span style="font-size: 0.9rem;">Pusat Pelatihan Kerja Daerah MTU Teknik Komputer  (Jun 2025 - Jul 2025).</span>
+        <span style="display: inline-block; margin-top: 10px; background: #3a4aff20; padding: 5px 12px; border-radius: 20px; font-size: 0.75rem; color: #3a4aff;">
+          <i class="fas fa-image"></i> Klik untuk lihat sertifikat
+        </span>
+      </div>
+    </section>
+
+    <!-- Skill -->
+    <section>
+      <h2><i class="fas fa-code"></i> Keahlian inti</h2>
+      <div class="chip-container">
+        <span class="chip">🔧 Komponen PC</span>
+        <span class="chip">🪟 Windows</span>
+        <span class="chip">🐧 Linux</span>
+        <span class="chip">🌐 Jaringan Dasar</span>
+        <span class="chip">🔌 Straight/Cross</span>
+        <span class="chip">📡 Mikrotik</span>
+        <span class="chip">📦 Cisco PT</span>
+        <span class="chip">📊 Office</span>
+        <span class="chip">💻 Kali Linux</span>
+      </div>
+    </section>
+
+    <!-- DOKUMENTASI PROYEK -->
+    <section>
+      <h2><i class="fas fa-camera-retro"></i> Dokumentasi proyek</h2>
+      <div class="project-photo-row">
+        <div class="photo-card-left" data-foto="lab.jpg" data-judul="Crimping kabel UTP">
+          <div class="photo-preview">
+            <img src="lab.jpg" alt="Crimping UTP">
+          </div>
+          <div class="photo-caption">
+            Crimping kabel UTP <span>Crimping kabel UTP dan merancang topologi jaringan lab komputer sekolah</span>
+          </div>
+        </div>
+        <div class="photo-card-left" data-foto="linux.jpg" data-judul="Dual Boot Windows + Linux">
+          <div class="photo-preview">
+            <img src="linux.jpg" alt="Dual Boot">
+          </div>
+          <div class="photo-caption">
+            Dual Boot Windows + Linux <span>Instalasi dual boot pada PC untuk kebutuhan praktikum</span>
+          </div>
+        </div>
+        <div class="photo-card-left" data-foto="pc.jpg" data-judul="Merakit Komputer">
+          <div class="photo-preview">
+            <img src="pc.jpg" alt="Merakit Komputer">
+          </div>
+          <div class="photo-caption">
+            Merakit Komputer <span>Spesifikasi menengah untuk gaming dan produktivitas</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proyek -->
+    <section>
+      <h2><i class="fas fa-laptop-code"></i> Proyek</h2>
+      <div class="project-stack">
+        <div class="project-item">
+          <div class="project-icon"><i class="fas fa-ethernet"></i></div>
+          <div class="project-detail">
+            <h4>Crimping kabel UTP</h4>
+            <p>Crimping kabel UTP dan merancang topologi jaringan lab komputer sekolah.</p>
+          </div>
+        </div>
+        <div class="project-item">
+          <div class="project-icon"><i class="fas fa-server"></i></div>
+          <div class="project-detail">
+            <h4>Dual Boot Windows + Linux</h4>
+            <p>Instalasi dan konfigurasi dual boot pada PC untuk kebutuhan praktikum.</p>
+          </div>
+        </div>
+        <div class="project-item">
+          <div class="project-icon"><i class="fas fa-microchip"></i></div>
+          <div class="project-detail">
+            <h4>Merakit Komputer</h4>
+            <p>Spesifikasi menengah untuk gaming dan produktivitas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontak -->
+    <section>
+      <h2><i class="fas fa-address-card"></i> Kontak</h2>
+      <div class="contact-list glass-card">
+        <div class="contact-row" data-contact="whatsapp">
+          <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+          <div class="contact-info">+62 812-9966-0127 <small>· WhatsApp</small></div>
+        </div>
+        <div class="contact-row" data-contact="email">
+          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+          <div class="contact-info">galangramd1708@gmail.com <small>· utama</small></div>
+        </div>
+        <div class="contact-row" data-contact="instagram">
+          <div class="contact-icon"><i class="fab fa-instagram"></i></div>
+          <div class="contact-info">@just_alxzz <small>· portofolio</small></div>
+        </div>
+        <div class="contact-row" data-contact="location">
+          <div class="contact-icon"><i class="fas fa-map-pin"></i></div>
+          <div class="contact-info">Jakarta, Indonesia <small>· siap kerja</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <div class="divider"></div>
+    <div class="footer-note">
+      ✦ portofolio mobile — Galang Ramadhan, TKJ fresher ✦<br> 
+      <span style="opacity: 0.4;">#siap kerja #teknik jaringan</span>
+    </div>
+  </div>
+
+  <!-- MODAL GALLERY - TOMBOL CLOSE DIKUNCI DENGAN POSITION FIXED -->
+  <div id="galleryModal" class="modal">
+    <span class="close-modal" id="closeModalBtn">&times;</span>
+    <div class="modal-content">
+      <img id="modalImage" src="" alt="Gallery">
+    </div>
+    <div id="modalCaption" class="modal-caption"></div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const modal = document.getElementById('galleryModal');
+      const modalImg = document.getElementById('modalImage');
+      const modalCaption = document.getElementById('modalCaption');
+      const closeBtn = document.getElementById('closeModalBtn');
+
+      function openModal(fotoUrl, judul) {
+        if (!fotoUrl) return;
+        modal.style.display = 'flex';
+        modalImg.src = fotoUrl;
+        modalCaption.textContent = judul || 'Foto';
+        document.body.style.overflow = 'hidden';
+        
+        // Reset posisi scroll modal
+        modal.scrollTop = 0;
+      }
+
+      function closeModal() {
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+      }
+
+      // Foto profil
+      const profileAvatar = document.getElementById('profileAvatar');
+      if (profileAvatar) {
+        profileAvatar.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          const foto = this.getAttribute('data-foto');
+          const judul = this.getAttribute('data-judul');
+          openModal(foto, judul);
+        });
+      }
+
+      // Foto proyek
+      document.querySelectorAll('.photo-card-left').forEach(card => {
+        card.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          const foto = this.getAttribute('data-foto');
+          const judul = this.getAttribute('data-judul');
+          openModal(foto, judul);
+        });
+      });
+
+      // Sertifikat
+      document.querySelectorAll('.exp-item').forEach(item => {
+        item.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          const sertifikat = this.getAttribute('data-sertifikat');
+          if (sertifikat) {
+            const judul = this.querySelector('strong')?.textContent || 'Sertifikat';
+            openModal(sertifikat, 'Sertifikat: ' + judul);
+          }
+        });
+      });
+
+      // Kontak
+      document.querySelectorAll('.contact-row').forEach(row => {
+        row.addEventListener('click', function() {
+          const contactType = this.getAttribute('data-contact');
+          const kontak = {
+            whatsapp: '+62 812-3456-7890',
+            email: 'galang.ramadhan@email.com',
+            instagram: '@galang_tkj',
+            location: 'Jakarta, Indonesia'
+          }[contactType];
+          
+          if (kontak) {
+            alert(`📋 Informasi kontak: ${kontak}`);
+          }
+        });
+      });
+
+      // Tombol close
+      if (closeBtn) {
+        closeBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          closeModal();
+        });
+      }
+
+      // Klik luar modal
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+          closeModal();
+        }
+      });
+
+      // Tombol ESC
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && modal.style.display === 'flex') {
+          closeModal();
+        }
+      });
+
+      // Mencegah context menu dan aksi default saat tap tahan
+      document.querySelectorAll('[data-foto], [data-sertifikat]').forEach(el => {
+        el.addEventListener('contextmenu', e => e.preventDefault());
+        el.addEventListener('touchstart', e => {
+          e.preventDefault();
+        }, { passive: false });
+      });
+
+      // Scroll reveal
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if(entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, { threshold: 0.2 });
+
+      document.querySelectorAll('.edu-item, .exp-item, .skill-item, .photo-card-left, .project-item').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(20px)';
+        el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        observer.observe(el);
+      });
+    });
+  </script>
+</body>
+</html>
